@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ t.title }}</h1>
+<p class="text-muted">{{ t.filename }}, <time datetime="{{ t.created }}">{{ t.created[:10] }}</time></p>
+<div class="panel"><p id="text" class="full">{{ t.text }}</p>
+ <button class="btn btn-brand" data-copy="text">Copy</button>
+ <a class="btn btn-outline-secondary" href="/transcript/{{ t.id }}/download">Download TXT</a>
+</div>{% endblock %}

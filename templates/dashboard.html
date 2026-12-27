@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<div class="d-flex flex-wrap justify-content-between gap-3 mb-4">
+ <h1>Welcome, {{ session.name }}</h1>
+ <a class="btn btn-brand" href="/upload"><i class="bi bi-upload"></i> Quick upload</a>
+</div>
+<form action="/history" class="mb-4"><input name="q" class="form-control" type="search" placeholder="Search title, filename or text, then press Enter"></form>
+<div class="row g-3 mb-4">
+ <div class="col-sm-6"><div class="panel stat"><b>{{ total }}</b>Total transcriptions<i class="bi bi-file-earmark-text"></i></div></div>
+ <div class="col-sm-6"><div class="panel stat"><b>{{ processed }}</b>Audio files processed<i class="bi bi-music-note-beamed"></i></div></div>
+</div>
+<h2>Recent activity</h2>
+{% include "_list.html" %}{% endblock %}

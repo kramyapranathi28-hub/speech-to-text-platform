@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block body %}
+<div class="auth">
+<section class="hero">
+ <div class="wave" aria-hidden="true">{% for h in [30,55,80,45,100,65,90,40,70,35,60,25] %}<i style="height:{{ h }}%"></i>{% endfor %}</div>
+ <h2>Turn recordings into searchable text</h2>
+ <p>Upload audio, get a transcript, and find any line later.</p>
+</section>
+<div class="panel">
+ <h1><i class="bi bi-soundwave"></i> {{ 'Create your account' if register else 'Log in to VoiceScribe' }}</h1>
+ <form method="post">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  {% if register %}<label class="w-100 mb-3">Name<input name="name" class="form-control" required></label>{% endif %}
+  <label class="w-100 mb-3">Email<input name="email" type="email" class="form-control" required></label>
+  <label class="w-100 mb-3">Password<input name="password" type="password" class="form-control" required {% if register %}minlength="8"{% endif %}></label>
+  <button class="btn btn-brand w-100">{{ 'Register' if register else 'Log in' }}</button>
+ </form>
+ <p class="mt-3 mb-0">{% if register %}<a href="/login">I already have an account</a>{% else %}<a href="/register">Create an account</a>{% endif %}</p>
+</div></div>{% endblock %}
